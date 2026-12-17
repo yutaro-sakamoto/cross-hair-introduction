@@ -1,4 +1,4 @@
-
+import dataclasses
 # crosshair: on
 
 def average(numbers: List[float]) -> float:
@@ -7,3 +7,15 @@ def average(numbers: List[float]) -> float:
     post: min(numbers) <= __return__ <= max(numbers)
     '''
     return sum(numbers) / len(numbers)
+
+@dataclasses.dataclass
+class ChessPiece:
+    x: int
+    y: int
+    def can_move_to(self, x: int, y: int) -> bool:
+        '''
+        pre: (0 <= x < 8) and (0 <= y < 8)
+        # It's never valid to "move" to your present location:
+        post: implies((x, y) == (self.x, self.y), not __return__)
+        '''
+        raise NotImplementedError
