@@ -19,3 +19,7 @@ class ChessPiece:
         post: implies((x, y) == (self.x, self.y), not __return__)
         '''
         raise NotImplementedError
+
+class Rook(ChessPiece):
+    def can_move_to(self, x: int, y: int) -> bool:
+        return (x == self.x) or (y == self.y)
