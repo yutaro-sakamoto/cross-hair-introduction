@@ -1,4 +1,5 @@
 import dataclasses
+from typing import List, Tuple, TypeVar
 # crosshair: on
 
 def average(numbers: List[float]) -> float:
@@ -23,3 +24,11 @@ class ChessPiece:
 class Rook(ChessPiece):
     def can_move_to(self, x: int, y: int) -> bool:
         return (x == self.x) or (y == self.y)
+
+T = TypeVar('T')
+
+#def connsecutive_pairs(x: List[T]) -> List[Tuple[T, T]]:
+#    '''
+#    post: False
+#    '''
+#    return [(x[i], x[i+1]) for i in range(len(x))]
