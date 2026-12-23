@@ -32,3 +32,10 @@ T = TypeVar('T')
 #    post: False
 #    '''
 #    return [(x[i], x[i+1]) for i in range(len(x))]
+
+def csv_first_column(lines: List[str]) -> List[str]:
+    '''
+    pre: all(',' in line for line in lines)
+    post: __return__ == [line.split(',')[0] for line in lines]
+    '''
+    return [line[:line.index(',')] for line in lines]
